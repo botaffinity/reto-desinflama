@@ -85,6 +85,14 @@ footer{padding:28px max(5vw,18px) 110px;text-align:center;font-size:14px;color:v
 @media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.art{max-width:330px;order:-1}.sticky.on{display:flex}footer{padding-bottom:120px}}
 @media(prefers-reduced-motion:no-preference){.art .bk{animation:float 5s ease-in-out infinite}@keyframes float{50%{transform:translateY(-8px)}}}
 </style>
+<!-- Meta Pixel: Sabor Claro - Reto Desinflama -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','2410220736484066');
+fbq('track','PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=2410220736484066&ev=PageView&noscript=1"/></noscript>
+<!-- End Meta Pixel -->
 </head>
 <body>
 <header class="band hero">
@@ -318,6 +326,7 @@ const LINK_HOTMART = "https://pay.hotmart.com/D108893380I?off=s0nsomt2";   // pe
 const PRECIO = "7";        // precio en dólares
 /* ========================== */
 for (const a of document.querySelectorAll('.buy')) if (LINK_HOTMART) { a.href = LINK_HOTMART; a.rel = 'noopener'; }
+for (const a of document.querySelectorAll('.buy')) a.addEventListener('click', () => { if (window.fbq) fbq('track','InitiateCheckout',{value:Number(PRECIO),currency:'USD'}); });
 for (const s of document.querySelectorAll('.p')) s.textContent = 'US$ ' + PRECIO;
 for (const s of document.querySelectorAll('.p-num')) s.textContent = PRECIO;
 const faq = [
